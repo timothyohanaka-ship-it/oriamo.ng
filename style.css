@@ -1,0 +1,720 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+.marcqueen {
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* marcqueen */
+.marcqueen,
+.ma {
+    color: white;
+    background-color: black;
+
+}
+
+@keyframes ma {
+    0% {
+        right: 100px;
+    }
+
+    100% {
+        right: -200vw;
+    }
+}
+
+
+
+/* navbar */
+/* --- Navigation Bar Layout --- */
+.navbar {
+    background-color: #000000;
+    width: 100%;
+    height: 70px;
+    position: relative;
+    z-index: 9999;
+}
+
+.nav-container {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    height: 100%;
+    align-items: center;
+}
+
+.nav-links > li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+.nav-links > li > a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 0 16px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.nav-links > li:hover > a {
+    color: #91F01E;
+    text-decoration: underline;
+
+}
+
+.search-btn {
+    background: none;
+    border: none;
+    color: #eeecec;
+    cursor: pointer;
+    padding: 150px ;
+
+}
+.nav-actions{
+    display: flex;
+}
+
+/* ======================================================== */
+/* DROPDOWN BLOCKS ARCHITECTURE */
+/* ======================================================== */
+
+.mega-dropdown {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid #eeeeee;
+}
+
+.has-mega-menu:hover .mega-dropdown {
+    display: block;
+    
+}
+
+.mega-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    min-height: 440px;
+}
+
+.sidebar-menu {
+    width: 22%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+    border-right: 1px solid #f3f3f3;
+}
+
+.menu-item {
+    padding: 12px 40px;
+    color: #666666;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.1s ease;
+}
+
+.view-all-btn {
+    margin-top: auto;
+    padding: 15px 40px;
+    color: #111111;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.content-display-area {
+    width: 78%;
+    padding: 35px 50px;
+    position: relative;
+}
+
+.product-grid {
+    display: none;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    text-align: center;
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.product-title {
+    font-size: 12px;
+    color: #222222;
+    font-weight: 500;
+}
+
+.product-card.featured-layout {
+    width: 180px;
+    padding-right: 35px;
+    border-right: 1px solid #eeeeee;
+}
+
+.product-card.featured-layout img {
+    height: 140px;
+    width: 140px;
+}
+
+.badge {
+    position: absolute;
+    top: -10px;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 6px;
+    background-color: #E8FBE8;
+    color: #27AE60;
+}
+
+/* ======================================================== */
+/* THE FULL PURE CSS SWITCHING HOVER LOGIC MAP */
+/* ======================================================== */
+
+/* General Hover Defaults Reset for Item 1 Selection Highlight */
+.sidebar-menu:hover .menu-item.active { background-color: transparent; color: #666666; font-weight: 500; }
+
+/* Global Highlight Styling Mixin Rule for Hover States */
+.sidebar-menu .menu-item:hover { background-color: #f9f9f9; color: #000000; font-weight: 600; }
+
+/* Default Base Grids Visibility Configuration Rule */
+.grid-earbuds, .grid-powerbanks, .grid-watches, .grid-trimmers, .grid-vacuum, .grid-newactive, .grid-warranty {
+    display: flex;
+}
+
+.sidebar-menu .trigger-earbuds:hover, .sidebar-menu:not(:hover) .trigger-earbuds.active,
+.sidebar-menu .trigger-powerbanks:hover, .sidebar-menu:not(:hover) .trigger-powerbanks.active,
+.sidebar-menu .trigger-watches:hover, .sidebar-menu:not(:hover) .trigger-watches.active,
+.sidebar-menu .trigger-trimmers:hover, .sidebar-menu:not(:hover) .trigger-trimmers.active,
+.sidebar-menu .trigger-vacuum:hover, .sidebar-menu:not(:hover) .trigger-vacuum.active,
+.sidebar-menu .trigger-newactive:hover, .sidebar-menu:not(:hover) .trigger-newactive.active,
+.sidebar-menu .trigger-warranty:hover, .sidebar-menu:not(:hover) .trigger-warranty.active {
+    background-color: #f9f9f9; color: #000000; font-weight: 600;
+}
+
+/* --- 1. Audio Mapping --- */
+.sidebar-menu:has(.trigger-headphones:hover) ~ .content-display-area .grid-earbuds { display: none; }
+.sidebar-menu:has(.trigger-headphones:hover) ~ .content-display-area .grid-headphones { display: flex; }
+
+.sidebar-menu:has(.trigger-neckbands:hover) ~ .content-display-area .grid-earbuds { display: none; }
+.sidebar-menu:has(.trigger-neckbands:hover) ~ .content-display-area .grid-neckbands { display: flex; }
+
+.sidebar-menu:has(.trigger-openear:hover) ~ .content-display-area .grid-earbuds { display: none; }
+.sidebar-menu:has(.trigger-openear:hover) ~ .content-display-area .grid-openear { display: flex; }
+
+/* --- 2. Power Mapping --- */
+.sidebar-menu:has(.trigger-chargers:hover) ~ .content-display-area .grid-powerbanks { display: none; }
+.sidebar-menu:has(.trigger-chargers:hover) ~ .content-display-area .grid-chargers { display: flex; }
+
+.sidebar-menu:has(.trigger-cables:hover) ~ .content-display-area .grid-powerbanks { display: none; }
+.sidebar-menu:has(.trigger-cables:hover) ~ .content-display-area .grid-cables { display: flex; }
+
+/* --- 3. Smart Mapping --- */
+.sidebar-menu:has(.trigger-office:hover) ~ .content-display-area .grid-watches { display: none; }
+.sidebar-menu:has(.trigger-office:hover) ~ .content-display-area .grid-office { display: flex; }
+
+/* --- 4. Personal Care Mapping --- */
+.sidebar-menu:has(.trigger-dental:hover) ~ .content-display-area .grid-trimmers { display: none; }
+.sidebar-menu:has(.trigger-dental:hover) ~ .content-display-area .grid-dental { display: flex; }
+
+/* --- 5. Home Appliances Mapping --- */
+.sidebar-menu:has(.trigger-kitchen:hover) ~ .content-display-area .grid-vacuum { display: none; }
+.sidebar-menu:has(.trigger-kitchen:hover) ~ .content-display-area .grid-kitchen { display: flex; }
+
+/* --- 6. Hot & New Mapping --- */
+.sidebar-menu:has(.trigger-bestsellers:hover) ~ .content-display-area .grid-newactive { display: none; }
+.sidebar-menu:has(.trigger-bestsellers:hover) ~ .content-display-area .grid-bestsellers { display: flex; }
+
+/* --- 7. Support Mapping --- */
+.sidebar-menu:has(.trigger-centers:hover) ~ .content-display-area .grid-warranty { display: none; }
+.sidebar-menu:has(.trigger-centers:hover) ~ .content-display-area .grid-centers { display: flex; }
+
+
+.img img {
+    width: 90px;
+    position: fixed;
+    left: 1800px;
+    top: 700px;
+
+}
+
+.brand {
+    width: 100px;
+    transition-duration: 1s;
+}
+
+.iframe {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.galalery {
+    margin: 50px;
+    padding: 0px;
+    text-align: center;
+}
+
+.pictures {
+    padding: 50px 400px;
+}
+
+.pictures img {
+    width: 1290px;
+    height: 500px;
+    border-radius: 20px;
+}
+
+.pictures p {
+    color: rgb(247, 243, 243);
+    position: relative;
+    top: -480px;
+    left: 30px;
+    opacity: 20px;
+    font-size: 25px;
+}
+
+.pict img {
+    width: 590px;
+    height: 300px;
+}
+
+.pict {
+    display: flex;
+    gap: 20px;
+    padding: 10px 80px;
+
+}
+
+.cards {
+    text-align: center;
+    font-size: 25px;
+}
+
+.products h3 {
+    text-align: center;
+    font-size: 18px;
+}
+
+.pr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p1 .imgs {
+    border-radius: 10px;
+    /* border: 3px solid rgb(207, 205, 205); */
+    width: 150px;
+}
+
+.p1 .type {
+    font-size: 18px;
+}
+
+.p1 button {
+    border-radius: 30px;
+    padding: 0px 15px;
+    border: none;
+    height: 25px;
+    width: 100px;
+    font-size: smaller;
+    gap: 10px;
+
+}
+
+/* 1. Set the initial state of the buttons */
+.p1 button {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease-out;
+    pointer-events: none;
+}
+
+.p1:hover button {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.buy p {
+    text-align: center;
+}
+
+.sticky-box img {
+    align-items: center;
+}
+
+.buy {
+    text-align: center;
+}
+
+.sticky-box img {
+    padding: 0px 200px;
+}
+
+.scroll-wrapper {
+    height: 300vh;
+    /* Length of the scroll effect */
+}
+
+.sticky-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#logo-img {
+    position: absolute;
+    width: 150px;
+    z-index: 2;
+    /* Starts zoomed in */
+    transform: scale(15);
+    transition: transform 0.1s linear;
+}
+
+#card-img {
+    position: absolute;
+    width: 320px;
+    opacity: 0;
+    transform: scale(0.5);
+    z-index: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.content-spacer {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f9f9f9;
+}
+
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    /* Keeps the starting position centered */
+    padding: 40px 0;
+}
+
+.moving-track {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* (Width of one card + gap) * total cards */
+    /* Example: (280px + 20px gap) * 8 cards = 2400px */
+    width: 2400px;
+    gap: 20px;
+    animation: centerLoop 15s linear infinite;
+}
+
+.p2 {
+    flex: 0 0 280px;
+    /* Card width */
+    scroll-snap-align: center;
+}
+
+.p2 img {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+}
+
+/* THE ANIMATION LOGIC */
+@keyframes centerLoop {
+    0% {
+        /* Start at 0 (center-aligned by the container) */
+        transform: translateX(0);
+    }
+
+    100% {
+        /* Move left by exactly half the track (the width of the first set) */
+        /* (280px + 20px gap) * 4 = -1200px */
+        transform: translateX(-1200px);
+    }
+}
+
+/* Optional: Pause on hover so people can look at a specific card */
+.carousel-viewport:hover .moving-track {
+    animation-play-state: paused;
+}
+
+/* footer */
+label {
+    padding: 0px 30px;
+    font-size: 25px;
+    color: #f9f9f9;
+    background-color: #191919;
+
+}
+
+.label {
+    background-color: #191919;
+    display: flex;
+    justify-content: space-around;
+    color: #f9f9f9;
+}
+
+.social a {
+    padding: 0 20px;
+    color: #f9f9f9;
+}
+
+.social {
+    padding: 10px;
+}
+
+.download {
+    padding: 20px;
+
+}
+
+.center {
+    align-items: center;
+    justify-content: center;
+
+}
+
+/* footer */
+/* Footer Container */
+.footer {
+    background-color: #000000;
+
+}
+
+.site-footer {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+}
+
+/* --- Newsletter Section --- */
+.newsletter-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.newsletter-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.newsletter-section p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+.subscribe-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Input & Button Styling */
+.input-wrapper {
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 20px;
+    font-size: 15px;
+    color: #000;
+    outline: none;
+}
+
+.input-wrapper input::placeholder {
+    color: #888;
+}
+
+.input-wrapper button {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+    padding: 0 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.input-wrapper button:hover {
+    background-color: #222;
+}
+
+/* Checkbox Styling */
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #a0a0a0;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    accent-color: #10a735;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.terms-checkbox label {
+    font-size: 12px;
+}
+
+
+.terms-checkbox a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.terms-checkbox a:hover {
+    color: #ffffff;
+}
+
+/* --- Footer Links Section --- */
+.footer-links {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: white;
+}
+
+/* Column Lists */
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 16px;
+}
+
+.footer-col ul li a {
+    color: #d1d1d1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+/* Customer Service Column Specifics */
+.contact-block {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #d1d1d1;
+}
+
+.contact-block .label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.contact-block p {
+    line-height: 1.6;
+}
+
+/* Responsive adjustements */
+@media (max-width: 900px) {
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+.end img {
+    padding: 0px 860px;
+}
+
+.end {
+    background-color: #191919;
+}
+/* cards */
+.car{
+    justify-content: center;
+    align-content: center;
+    
+}
+/* .carousel-item{
+    width: 30px;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 500px;
+    
+} */
